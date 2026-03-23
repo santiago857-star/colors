@@ -1,0 +1,112 @@
+/* ===== BASE (MOBILE FIRST) ===== */
+body {
+    background-color: #dedede;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+}
+
+p {
+    font-size: 20px;
+    text-align: center;
+}
+
+/* GRID MÓVIL (1 columna) */
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* TARJETAS */
+div {
+    background-color: white;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* IMÁGENES */
+img {
+    width: 100%;
+    height: auto;
+}
+
+/* ========================= */
+/* TABLET (>=772px) */
+/* ========================= */
+@media screen and (min-width: 772px) {
+
+    main {
+        grid-template-columns: 1fr 1fr; /* 2 columnas */
+    }
+
+    /* imágenes más controladas */
+    div img {
+        max-height: 30vh;
+    }
+
+    /* figuras circulares */
+    div {
+        border-radius: 50%;
+        overflow: hidden;
+    }
+
+    /* última ocupa ambas columnas */
+    div:last-child {
+        grid-column: span 2;
+    }
+}
+
+/* ========================= */
+/* PANTALLA GRANDE (>=992px) */
+/* ========================= */
+@media screen and (min-width: 992px) {
+
+    main {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* cada tercera ocupa 2 columnas */
+    div:nth-child(3n) {
+        grid-column: span 2;
+    }
+
+    /* quitar bordes redondeados */
+    div {
+        border-radius: 0;
+    }
+}
+
+/* ========================= */
+/* REDUCED MOTION */
+/* ========================= */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ========================= */
+/* DARK MODE */
+/* ========================= */
+@media (prefers-color-scheme: dark) {
+
+    body {
+        background-color: #111;
+        color: #eee;
+    }
+
+    div {
+        background-color: #222;
+        color: #ffeb99; /* amarillento */
+        border: 2px solid black;
+    }
+}
